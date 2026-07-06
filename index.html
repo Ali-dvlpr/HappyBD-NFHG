@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>N F H G</title>
+    <meta name="description" content="Abre el enlace para ver el contenido">
+    <meta property="og:title" content="N F H G ❤️">
+    <meta property="og:description" content="Abre el enlace para ver el contenido">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        handwriting: ['"Great Vibes"', 'cursive'],
+                        'serif': ['"EB Garamond"', 'serif'],
+                        'tech': ['"Rajdhani"', 'sans-serif']
+                    },
+                    colors: {
+                        oldpaper: {
+                            light: '#f2e8d5',
+                            DEFAULT: '#e6d5b8',
+                            dark: '#d6c3a1',
+                            border: '#c4b28f'
+                        },
+                        envelope: {
+                            light: '#ff4d6d',
+                            DEFAULT: '#e60033', // Zero Two red
+                            dark: '#b30027',
+                            border: '#80001c'
+                        },
+                        ink: '#2b2621',
+                        wax: '#1a1a1a' // Dark charcoal wax
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0a0a0c] text-ink overflow-hidden antialiased font-serif select-none">
+    
+    <!-- Zero Two / Darling in the Franxx HUD Background -->
+    <div id="hud-background" class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+        <!-- Cuadrícula tecnológica -->
+        <div class="absolute inset-0" style="background-image: linear-gradient(rgba(175, 72, 70, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(175, 72, 70, 0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+        
+        <!-- Anillos HUD Centrales -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] md:w-[800px] md:h-[800px] flex items-center justify-center opacity-20">
+            <div class="hud-ring ring-1"></div>
+            <div class="hud-ring ring-2"></div>
+            <div class="hud-ring ring-3"></div>
+            <div class="hud-ring ring-4"></div>
+            <div class="hud-square"></div>
+            
+            <!-- Crosshairs Centrales -->
+            <div class="hud-crosshair -mt-[300px]"></div>
+            <div class="hud-crosshair mt-[300px]"></div>
+            <div class="hud-crosshair -ml-[300px] rotate-90"></div>
+            <div class="hud-crosshair ml-[300px] rotate-90"></div>
+        </div>
+
+        <!-- HUD Elements Distribuidos por la pantalla -->
+        <!-- Esquinas (Corner Brackets) -->
+        <div class="absolute top-4 left-4 md:top-8 md:left-8 w-12 h-12 md:w-16 md:h-16 border-t-2 border-l-2 border-[#A2D9C9]/10 pointer-events-none"></div>
+        <div class="absolute top-4 right-4 md:top-8 md:right-8 w-12 h-12 md:w-16 md:h-16 border-t-2 border-r-2 border-[#A2D9C9]/10 pointer-events-none"></div>
+        <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 w-12 h-12 md:w-16 md:h-16 border-b-2 border-l-2 border-[#A2D9C9]/10 pointer-events-none"></div>
+        <div class="absolute bottom-4 right-4 md:bottom-8 md:right-8 w-12 h-12 md:w-16 md:h-16 border-b-2 border-r-2 border-[#A2D9C9]/10 pointer-events-none"></div>
+
+        <!-- Elementos Desperdigados (Data Points & Lines) -->
+        <div class="absolute top-[20%] left-[10%] text-[#E98325]/15 text-[10px] font-mono tracking-widest pointer-events-none hidden md:block">SYS.02.XX</div>
+        <div class="absolute top-[30%] right-[15%] w-32 h-[1px] bg-[#AF4846]/20 pointer-events-none"></div>
+        <div class="absolute bottom-[25%] left-[15%] w-24 h-[1px] bg-[#A2D9C9]/15 pointer-events-none"></div>
+        <div class="absolute bottom-[20%] right-[10%] text-[#FBC9CA]/15 text-[10px] font-mono tracking-widest pointer-events-none hidden md:block">TGT_LOCKED</div>
+        <div class="absolute top-[15%] right-[30%] w-2 h-2 rounded-full bg-[#AF4846]/30 animate-ping pointer-events-none"></div>
+        <div class="absolute bottom-[40%] left-[5%] w-1 h-1 rounded-full bg-[#F0F1F1]/30 pointer-events-none"></div>
+        <div class="absolute bottom-[10%] left-[40%] w-[1px] h-16 bg-[#E98325]/15 pointer-events-none"></div>
+        <div class="absolute top-[40%] right-[5%] w-[1px] h-24 bg-[#FBC9CA]/10 pointer-events-none"></div>
+        <div class="absolute top-[10%] left-[45%] text-[#F0F1F1]/10 text-[10px] font-mono tracking-widest pointer-events-none hidden md:block">/// 013</div>
+        
+        <!-- Viñeta oscura/roja en los bordes -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#AF4846]/10 via-transparent to-[#0a0a0c]"></div>
+    </div>
+
+    <!-- Contenedor del polvo / partículas -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0 opacity-40"></div>
+
+    <!-- Escena 1: El Sobre -->
+    <div id="scene1" class="fixed inset-0 flex flex-col items-center justify-center transition-all duration-1000 ease-in-out z-10 perspective">
+        <div id="envelope-wrapper" class="relative w-[95%] max-w-[650px] aspect-[1.5] cursor-pointer group hover:-translate-y-2 transition-transform duration-500 drop-shadow-2xl" style="perspective: 1500px;">
+            
+            <!-- SVG Defs for Reusable Crest (Not used externally now, kept for inner letter) -->
+            <svg class="hidden">
+                <defs>
+                    <g id="royal-crest" fill="currentColor">
+                        <!-- Corona -->
+                        <path d="M 35 25 L 30 10 L 42 18 L 50 5 L 58 18 L 70 10 L 65 25 Z" />
+                        <rect x="35" y="27" width="30" height="3" />
+                        <!-- Laureles -->
+                        <path d="M 50 95 C 10 90, 5 40, 15 20 C 18 35, 25 60, 48 85 C 75 60, 82 35, 85 20 C 95 40, 90 90, 50 95 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M 22 50 Q 10 35 15 15 Q 25 30 22 50 M 78 50 Q 90 35 85 15 Q 75 30 78 50" />
+                        <path d="M 32 70 Q 15 60 15 40 Q 30 55 32 70 M 68 70 Q 85 60 85 40 Q 70 55 68 70" />
+                        <!-- Loro / Ave Real -->
+                        <path d="M 52 35 C 40 32, 38 45, 42 50 C 40 60, 35 70, 35 80 L 45 80 L 52 60 C 60 55, 62 42, 52 35 Z" />
+                        <path d="M 42 50 C 48 55, 55 50, 52 40" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="46" cy="38" r="1.5" fill="#fff" />
+                        <!-- Rama -->
+                        <path d="M 25 75 Q 50 70 75 75" fill="none" stroke="currentColor" stroke-width="2" />
+                        <!-- Texto F.G. -->
+                        <text x="50" y="90" font-family="serif" font-size="12" text-anchor="middle" font-weight="bold" letter-spacing="1">F.G.</text>
+                    </g>
+                </defs>
+            </svg>
+
+            <!-- Cuerpo del sobre (Papel Verde) -->
+            <div class="absolute inset-0 paper-body shadow-2xl overflow-hidden rounded-[2px]">
+                <!-- Textura de papel tipo óleo -->
+                <div class="absolute inset-0 opacity-[0.45] mix-blend-multiply pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04 0.6%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+            </div>
+            
+            <!-- Carta asomándose -->
+            <div id="letter-small" class="absolute left-4 right-4 bottom-2 top-4 bg-oldpaper-light z-10 rounded shadow-md transition-all duration-1000 ease-in-out border border-oldpaper-border flex justify-center pt-8 overflow-hidden">
+                 <div class="absolute inset-0 opacity-[0.1] mix-blend-multiply pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.6%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+                 <div class="w-3/4 h-full opacity-30 flex flex-col gap-4 mt-2">
+                     <div class="w-1/2 h-1 bg-[#2b2621] rounded-full"></div>
+                     <div class="w-full h-1 bg-[#2b2621] rounded-full"></div>
+                     <div class="w-full h-1 bg-[#2b2621] rounded-full"></div>
+                 </div>
+            </div>
+
+            <!-- Solapas Fotorrealistas (3D) -->
+            <!-- Izquierda y Derecha (Debajo de la inferior) -->
+            <div class="absolute left-0 top-0 bottom-0 w-[55%] paper-flap-left z-20 pointer-events-none" style="clip-path: polygon(0 0, 100% 65%, 0 100%);">
+                <div class="absolute inset-0 opacity-[0.35] mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04 0.6%22 numOctaves=%224%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+            </div>
+            <div class="absolute right-0 top-0 bottom-0 w-[55%] paper-flap-right z-20 pointer-events-none" style="clip-path: polygon(100% 0, 0 65%, 100% 100%);">
+                <div class="absolute inset-0 opacity-[0.35] mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04 0.6%22 numOctaves=%224%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+            </div>
+            
+            <!-- Inferior (Cubre lados, debajo de superior) -->
+            <div class="absolute bottom-0 left-0 right-0 h-[65%] paper-flap-bottom z-20 pointer-events-none" style="clip-path: polygon(0 100%, 50% 0, 100% 100%);">
+                <div class="absolute inset-0 opacity-[0.4] mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04 0.6%22 numOctaves=%224%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+            </div>
+            
+            <!-- Superior (Cubre todo) -->
+            <div id="top-flap-container" class="absolute top-0 left-0 right-0 h-[65%] flap-container z-30 drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)] pointer-events-none" style="transition: z-index 0s 0.75s;">
+                <div id="top-flap" class="top-flap-wrapper w-full h-full">
+                    <!-- Frente de la solapa (Verde, por fuera) -->
+                    <div class="flap-front paper-flap-top rounded-t-[2px]" style="clip-path: polygon(0 0, 50% 100%, 100% 0);">
+                        <div class="absolute inset-0 opacity-[0.4] mix-blend-multiply pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04 0.6%22 numOctaves=%224%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+                    </div>
+
+                    <!-- Reverso de la solapa (Terciopelo Verde) -->
+                    <div class="flap-back velvet-lining flex flex-col items-center" style="clip-path: polygon(0 0, 50% 100%, 100% 0);">
+                        <div class="absolute inset-0 velvet-noise pointer-events-none"></div>
+                        
+                        <!-- Monograma Dorado estampado en el interior (Rotado 180) -->
+                        <div class="absolute top-[40%] flex flex-col items-center transform rotate-180">
+                            <h2 class="font-great-vibes text-5xl monogram-gold opacity-90">N</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuerda / Listón horizontal (Cruza el sobre por la mitad de la cera) -->
+            <div class="absolute top-[65%] left-0 right-0 h-[3px] bg-[#8C2A36] z-30 shadow-[0_2px_4px_rgba(0,0,0,0.4)] border-y border-[#4A121A]/40 overflow-hidden pointer-events-none flex items-center justify-center">
+                <!-- Textura sutil en la cuerda -->
+                <div class="w-full h-full opacity-30 mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+            </div>
+
+            <!-- Sello de Cera (Dorado Mate Realista) -->
+            <div id="wax-seal" class="absolute top-[65%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 rounded-full z-40 flex items-center justify-center transition-all duration-500 wax-texture-gold cursor-pointer hover:scale-[1.03] group wax-seal-wrapper">
+                
+                <!-- Borde botánico de cera grabado (Deboss) -->
+                <svg class="absolute inset-0 w-full h-full text-[#7a591c] opacity-60 transform scale-[0.85] pointer-events-none" viewBox="0 0 100 100">
+                    <path d="M 50 10 C 25 10, 10 30, 10 50 C 10 70, 25 90, 50 90 C 75 90, 90 70, 90 50 C 90 30, 75 10, 50 10 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+                    <path d="M 50 15 C 30 15, 15 30, 15 50 C 15 70, 30 85, 50 85 C 70 85, 85 70, 85 50 C 85 30, 70 15, 50 15 Z" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                    <circle cx="50" cy="15" r="2" fill="currentColor"/>
+                    <circle cx="50" cy="85" r="2" fill="currentColor"/>
+                    <circle cx="15" cy="50" r="2" fill="currentColor"/>
+                    <circle cx="85" cy="50" r="2" fill="currentColor"/>
+                </svg>
+
+                <!-- Letra N incrustada (Deboss) en la cera -->
+                <div class="font-serif italic text-4xl md:text-5xl deboss-text-wax-gold select-none z-10" style="margin-top: -2px;">N</div>
+
+                <!-- Borde irregular orgánico simulando presión (sin gotas separadas) -->
+                <div class="absolute -inset-0.5 rounded-[48%_52%_49%_51%] border-[2px] border-[#a87f28] opacity-40 pointer-events-none transform rotate-12"></div>
+                <div class="absolute -inset-1 rounded-[51%_49%_52%_48%] border border-[#7a591c] opacity-30 pointer-events-none transform -rotate-45"></div>
+            </div>
+        </div>
+        <div id="click-text" class="mt-16 text-[#d4af37] font-serif italic text-2xl md:text-3xl opacity-90 pointer-events-none transition-all duration-300 animate-pulse drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] text-center tracking-wide">
+            Toca el sobre
+        </div>
+    </div>
+
+    <!-- Escena 2: Carta Completa (Paginada) -->
+    <div id="scene2" class="fixed inset-0 opacity-0 pointer-events-none transition-all duration-1000 ease-in-out z-50 overflow-y-auto overflow-x-hidden custom-scrollbar md:overflow-hidden md:flex md:items-center md:justify-center transform scale-95 perspective">
+        
+        <!-- Contenedor del libro/papel que se ajusta a la pantalla -->
+        <div id="pages-container" class="relative w-[95%] max-w-[650px] mx-auto my-8 md:my-0 h-auto min-h-[85dvh] md:h-[88dvh] md:max-h-[780px] grid shrink-0">
+            
+            <!-- Plantilla de adornos (SVG) para usar en todas las páginas -->
+            <template id="adornos-template">
+                <!-- Top Left -->
+                <svg width="45" height="45" viewBox="0 0 50 50" fill="none" class="absolute top-6 left-6 md:top-8 md:left-8 text-[#AF4846] opacity-90 pointer-events-none">
+                    <path d="M 2 48 V 10 C 2 5.5 5.5 2 10 2 H 48" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <circle cx="2" cy="48" r="1.5" fill="currentColor"/>
+                    <circle cx="48" cy="2" r="1.5" fill="currentColor"/>
+                    <path d="M 12 35 V 18 C 12 14.6 14.6 12 18 12 H 35" stroke="currentColor" stroke-width="1" fill="none"/>
+                    <path d="M 35 12 C 38 12 40 14.5 40 17 C 40 19.5 37.5 22 35 22 C 32.5 22 31 19.5 31 17 C 31 15.5 32 14.5 33 14.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                    <path d="M 12 35 C 12 38 14.5 40 17 40 C 19.5 40 22 37.5 22 35 C 22 32.5 19.5 31 17 31 C 15.5 31 14.5 32 14.5 33" stroke="currentColor" stroke-width="1" fill="none"/>
+                </svg>
+                
+                <!-- Top Right -->
+                <svg width="45" height="45" viewBox="0 0 50 50" fill="none" class="absolute top-6 right-6 md:top-8 md:right-8 text-[#AF4846] opacity-90 pointer-events-none">
+                    <g transform="rotate(90, 25, 25)">
+                        <path d="M 2 48 V 10 C 2 5.5 5.5 2 10 2 H 48" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <circle cx="2" cy="48" r="1.5" fill="currentColor"/>
+                        <circle cx="48" cy="2" r="1.5" fill="currentColor"/>
+                        <path d="M 12 35 V 18 C 12 14.6 14.6 12 18 12 H 35" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 35 12 C 38 12 40 14.5 40 17 C 40 19.5 37.5 22 35 22 C 32.5 22 31 19.5 31 17 C 31 15.5 32 14.5 33 14.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 12 35 C 12 38 14.5 40 17 40 C 19.5 40 22 37.5 22 35 C 22 32.5 19.5 31 17 31 C 15.5 31 14.5 32 14.5 33" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </g>
+                </svg>
+                
+                <!-- Bottom Right -->
+                <svg width="45" height="45" viewBox="0 0 50 50" fill="none" class="absolute bottom-8 right-6 md:bottom-10 md:right-8 text-[#AF4846] opacity-90 pointer-events-none">
+                    <g transform="rotate(180, 25, 25)">
+                        <path d="M 2 48 V 10 C 2 5.5 5.5 2 10 2 H 48" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <circle cx="2" cy="48" r="1.5" fill="currentColor"/>
+                        <circle cx="48" cy="2" r="1.5" fill="currentColor"/>
+                        <path d="M 12 35 V 18 C 12 14.6 14.6 12 18 12 H 35" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 35 12 C 38 12 40 14.5 40 17 C 40 19.5 37.5 22 35 22 C 32.5 22 31 19.5 31 17 C 31 15.5 32 14.5 33 14.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 12 35 C 12 38 14.5 40 17 40 C 19.5 40 22 37.5 22 35 C 22 32.5 19.5 31 17 31 C 15.5 31 14.5 32 14.5 33" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </g>
+                </svg>
+
+                <!-- Bottom Left -->
+                <svg width="45" height="45" viewBox="0 0 50 50" fill="none" class="absolute bottom-8 left-6 md:bottom-10 md:left-8 text-[#AF4846] opacity-90 pointer-events-none">
+                    <g transform="rotate(-90, 25, 25)">
+                        <path d="M 2 48 V 10 C 2 5.5 5.5 2 10 2 H 48" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <circle cx="2" cy="48" r="1.5" fill="currentColor"/>
+                        <circle cx="48" cy="2" r="1.5" fill="currentColor"/>
+                        <path d="M 12 35 V 18 C 12 14.6 14.6 12 18 12 H 35" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 35 12 C 38 12 40 14.5 40 17 C 40 19.5 37.5 22 35 22 C 32.5 22 31 19.5 31 17 C 31 15.5 32 14.5 33 14.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                        <path d="M 12 35 C 12 38 14.5 40 17 40 C 19.5 40 22 37.5 22 35 C 22 32.5 19.5 31 17 31 C 15.5 31 14.5 32 14.5 33" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </g>
+                </svg>
+                
+                <!-- Sombras de desgaste -->
+                <div class="absolute top-0 left-0 w-40 h-40 bg-black opacity-[0.03] rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-60 h-60 bg-[#4a3a2a] opacity-[0.05] rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none"></div>
+            </template>
+
+            <div id="page4" class="page relative col-start-1 row-start-1 w-full h-full bg-gradient-to-b from-oldpaper-light to-oldpaper-light rounded shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col old-paper-texture z-[1] transition-all duration-700 ease-in-out origin-bottom-left">
+                <div class="adornos-container absolute inset-0 pointer-events-none"></div>
+                
+                <div class="flex-1 px-8 pt-20 pb-24 md:px-14 md:pt-24 md:pb-28 text-[#3a332a] text-[1rem] md:text-[1.05rem] text-justify italic opacity-90 leading-[1.8] relative z-10">
+                    
+                    <p class="mb-5 mt-2">Gracias a Dios por tu vida, eres una preciosa y hermosa mujer, porque en tu corazón es lo que ví primero, si caminas de la mano de Dios, nada es imposible, tenlo siempre presente, mis deseos serán siempre de bendición para ti, tu familia y todo en lo que hagas y planees en esta vida.</p>
+                    
+                    <p class="mb-10 mt-8 text-center text-[1.05rem] md:text-[1.1rem]">Te deseo un feliz, feliz, feliz cumpleaños, bienvenida a los 20's.</p>
+                    
+                    <div class="flex flex-col items-center ml-auto w-fit mt-12 mb-12">
+                        <p>Con cariño y amor.</p>
+                        <p>Elvis Ali L. L.</p>
+                    </div>
+                    
+                    <p class="mt-8 text-left">PD: Se que siempre escribo mucho, pero es que las palabras nunca alcanzan y aun asi no termino, siempre habrá mucho que decir cuando se trata de ti, y eso que solo te conozco un poco.</p>
+                </div>
+                <div class="absolute bottom-4 w-full flex justify-between items-center px-10 text-[#8a2f2f] italic text-sm z-20 pointer-events-none drop-shadow-md bg-gradient-to-t from-oldpaper-light via-oldpaper-light to-transparent pt-6 pb-2">
+                    <button class="prev-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span class="tracking-wide">Atrás</span>
+                    </button>
+                    <span class="opacity-70">4 / 4</span>
+                    <button class="download-pdf-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <span class="tracking-wide">Descargar Carta</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-y-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="page3" class="page relative col-start-1 row-start-1 w-full h-full bg-gradient-to-b from-oldpaper-light to-oldpaper-light rounded shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col old-paper-texture z-[2] transition-all duration-700 ease-in-out origin-bottom-left">
+                <div class="adornos-container absolute inset-0 pointer-events-none"></div>
+                
+                <div class="flex-1 px-8 pt-20 pb-24 md:px-14 md:pt-24 md:pb-28 text-[#3a332a] text-[1rem] md:text-[1.05rem] text-justify italic opacity-90 leading-[1.8] relative z-10">
+                    
+                    <p class="mb-5 mt-2">En otras circunstancias estas felicitaciones las demostraria con acciones y otras palabras, pero en esta realidad, es por ahora, la única forma posible de expresarte de corazón lo que tengo para decir, dado el suceso aun tan reciente. Se muy bien que lo último que dije fue un hasta nunca, pero sinceramente el escribirte esto es un claro ejemplo de que no pude dejarlo en eso.</p>
+
+                    <p class="mb-5">Aún cuando no se nada de ti, te pienso y por algún tiempo seguiré pensandote y esperaré por saber cómo marcha tu vida, hasta que pase lo que tenga que pasar y seguir adelante. Pero como parte de mi vida, aun eres algo muy importante y dejaras marcado esa parte en mi corazón.</p>
+                    
+                    <p class="mb-5">Te digo todo esto, no porque busque o espere una reacción de ti, si no porque, al final de cuentas formé una pequeña parte de este año que estás terminando y que pasará a ser un antes, sin embargo algo que prevalecerá es lo mucho que te quiero, de manera especial e inexplicable, gracias, en verdad gracias, porqué se que hay algo valioso por aprender, guardar y recordar en todo esto.</p>
+                </div>
+                <!-- Controles -->
+                <div class="absolute bottom-4 w-full flex justify-between items-center px-10 text-[#8a2f2f] italic text-sm z-20 pointer-events-none drop-shadow-md bg-gradient-to-t from-oldpaper-light via-oldpaper-light to-transparent pt-6 pb-2">
+                    <button class="prev-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span class="tracking-wide">Atrás</span>
+                    </button>
+                    <span class="opacity-70">3 / 4</span>
+                    <button class="next-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <span class="tracking-wide">Siguiente</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="page2" class="page relative col-start-1 row-start-1 w-full h-full bg-gradient-to-b from-oldpaper-light to-oldpaper-light rounded shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col old-paper-texture z-[3] transition-all duration-700 ease-in-out origin-bottom-left">
+                <div class="adornos-container absolute inset-0 pointer-events-none"></div>
+                
+                <div class="flex-1 px-8 pt-20 pb-24 md:px-14 md:pt-24 md:pb-28 text-[#3a332a] text-[1rem] md:text-[1.05rem] text-justify italic opacity-90 leading-[1.8] relative z-10">
+                    <p class="mb-5 mt-2">Se que hay momentos de este año, que vas a atesorar con mucho amor y otros que desearias jamás haberlos vivido, no hay un punto medio en el que podamos escoger vivir por siempre, la vida se disfruta y se sufre enfrentando tantas cosas, buenas o malas, que forman a la persona que llegaremos a ser en algun momento, que por supuesto no hay un cuando para alcanzar una plenitud total, si no es algo de mejora constante, hasta lo último de nuestros dias.</p>
+
+                    <p class="mb-5">Pero en escencia siempre habrá algo que te distinguirá de las demás. Y esa escencia es la que jamás debes perder.</p>
+                    
+                    <p class="mb-5">Esta nueva época, tendrá sus propias aventuras, oportunidades, experiencias, conocimientos, personas nuevas, nunca se sabe que pueda pasar, hay mucho por aprender y por vivir, pero con calma y nada de prisa, algo que siempre mencionabas, que yo comparto y que de la mano de Dios, lograrás cosas grandiosas, que ni imaginas, inclusive hasta el dia de hoy, sabes que ya has logrado mucho, y que yo admiro ese amor y dedicacion que tienes por las cosas que te importan.</p>
+                </div>
+                <!-- Controles -->
+                <div class="absolute bottom-4 w-full flex justify-between items-center px-10 text-[#8a2f2f] italic text-sm z-20 pointer-events-none drop-shadow-md bg-gradient-to-t from-oldpaper-light via-oldpaper-light to-transparent pt-6 pb-2">
+                    <button class="prev-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span class="tracking-wide">Atrás</span>
+                    </button>
+                    <span class="opacity-70">2 / 4</span>
+                    <button class="next-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <span class="tracking-wide">Siguiente</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="page1" class="page relative col-start-1 row-start-1 w-full h-full bg-gradient-to-b from-oldpaper-light to-oldpaper-light rounded shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col old-paper-texture z-[4] transition-all duration-700 ease-in-out origin-bottom-left">
+                <div class="adornos-container absolute inset-0 pointer-events-none"></div>
+                
+                <div class="flex-1 px-8 pt-20 pb-24 md:px-14 md:pt-24 md:pb-28 text-[#3a332a] text-[1.1rem] md:text-[1.15rem] text-center italic opacity-90 leading-[1.8] relative z-10 flex flex-col justify-center">
+                    <h1 class="text-[#8a2f2f] uppercase tracking-[0.15em] text-[1.15rem] md:text-[1.25rem] font-semibold mb-8 not-italic opacity-100 text-center">Querida Naomi</h1>
+                    
+                    <p class="mb-5 text-center">Dada la casualidad de enterarme que cumples años, coincidencia o no, justo un par de dias atras lo supe, ahora que estás por terminar y comenzar una nueva época en tu vida, quise escribir algo para ti.</p>
+                </div>
+                <!-- Controles -->
+                <div class="absolute bottom-4 w-full flex justify-between items-center px-10 text-[#8a2f2f] italic text-sm z-20 pointer-events-none drop-shadow-md bg-gradient-to-t from-oldpaper-light via-oldpaper-light to-transparent pt-6 pb-2">
+                    <span class="opacity-70">1 / 4</span>
+                    <button class="next-btn pointer-events-auto group flex items-center gap-2 px-5 py-2 rounded-full border border-[#8a2f2f]/40 bg-oldpaper-light/50 backdrop-blur-sm opacity-85 hover:opacity-100 hover:bg-[#8a2f2f]/5 hover:border-[#8a2f2f]/60 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <span class="tracking-wide">Siguiente</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botón para cerrar/regresar -->
+        <button id="close-btn" class="absolute top-4 right-4 md:top-8 md:right-8 text-oldpaper-dark opacity-40 hover:opacity-100 transition-opacity z-50">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12 drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Clonar adornos en todas las páginas
+        const template = document.getElementById('adornos-template');
+        document.querySelectorAll('.adornos-container').forEach(container => {
+            container.appendChild(template.content.cloneNode(true));
+        });
+    </script>
+</body>
+</html>

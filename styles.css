@@ -1,0 +1,301 @@
+/* Custom styles and animations */
+
+:root {
+    /* Ruido de alta frecuencia para papel grueso */
+    --paper-noise: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.12%22/%3E%3C/svg%3E');
+}
+
+body {
+    /* Fondo oscuro */
+    background-color: #0a0a0c;
+}
+
+/* Zero Two HUD Background Animations */
+.hud-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(251, 201, 202, 0.2); /* #FBC9CA Pink */
+    box-shadow: 0 0 15px rgba(251, 201, 202, 0.1), inset 0 0 15px rgba(251, 201, 202, 0.1);
+}
+
+.ring-1 {
+    width: 100%;
+    height: 100%;
+    border-top: 2px solid rgba(175, 72, 70, 0.8); /* #AF4846 Red */
+    border-bottom: 2px solid rgba(175, 72, 70, 0.8);
+    animation: spin 20s linear infinite;
+}
+
+.ring-2 {
+    width: 80%;
+    height: 80%;
+    border-left: 2px solid rgba(162, 217, 201, 0.6); /* #A2D9C9 Aqua */
+    border-right: 2px solid rgba(162, 217, 201, 0.6);
+    animation: spin-reverse 15s linear infinite;
+}
+
+.ring-3 {
+    width: 60%;
+    height: 60%;
+    border: 1px dashed rgba(240, 241, 241, 0.4); /* #F0F1F1 White */
+    animation: spin 30s linear infinite;
+}
+
+.ring-4 {
+    width: 40%;
+    height: 40%;
+    border: 2px dotted rgba(233, 131, 37, 0.7); /* #E98325 Orange */
+    animation: spin-reverse 25s linear infinite;
+}
+
+.hud-square {
+    position: absolute;
+    width: 45%;
+    height: 45%;
+    border: 1px solid rgba(233, 131, 37, 0.3); /* #E98325 Orange */
+    transform: rotate(45deg);
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.hud-crosshair {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background-color: rgba(162, 217, 201, 0.8); /* #A2D9C9 Aqua */
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(251, 201, 202, 0.1); opacity: 0.5; }
+    50% { box-shadow: 0 0 30px rgba(251, 201, 202, 0.4); opacity: 0.8; }
+}
+
+.perspective {
+    perspective: 1500px;
+}
+
+/* Textura del sello de cera (Vino Brillante / Cera Derretida) */
+.wax-texture-gold {
+    box-shadow: 
+        inset 0 0 12px rgba(40, 10, 15, 0.95), /* Borde oscuro profundo */
+        inset 4px 4px 6px rgba(255, 255, 255, 0.5), /* Reflejo fuerte */
+        inset -4px -4px 10px rgba(0, 0, 0, 0.9), /* Sombra volumétrica */
+        0 6px 14px rgba(0,0,0,0.7), /* Sombra proyectada fuerte */
+        0 2px 4px rgba(0,0,0,0.5);
+    background-color: #8C2A36; /* Vino vibrante / Rojo oscuro */
+    background-image: 
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.15) 15%, transparent 35%), /* Brillo especular intenso */
+        radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    position: relative;
+    border: none;
+}
+
+/* Efecto grabado (deboss) para la letra y gráficos en la cera */
+.deboss-text-wax-gold {
+    color: #4A121A; /* Hundido oscuro */
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.4), -1px -1px 2px rgba(0, 0, 0, 0.9);
+}
+.monogram-gold {
+    color: #A63845; /* Mismo tono de cera pero más claro para que resalte dentro del hundido */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8), -1px -1px 1px rgba(255,255,255,0.2);
+}
+
+/* Colores Crema 100% para el Sobre con Textura de Papel Grueso */
+.paper-flap-top {
+    background-color: #F9F6F0; /* Crema más claro (luz superior) */
+    background-image: var(--paper-noise);
+    /* Sombra proyectada realista hacia abajo */
+    filter: drop-shadow(0 6px 15px rgba(0,0,0,0.35));
+}
+.velvet-lining {
+    background-color: #AF4846; /* Interior Rojo Muted para contraste */
+    background-image: var(--paper-noise);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+}
+.velvet-noise {
+    display: none; /* Desactivado, usamos el noise de papel */
+}
+.paper-flap-bottom {
+    background-color: #EFEBE4; /* Crema medio */
+    background-image: var(--paper-noise);
+}
+.paper-flap-left {
+    background-color: #E6E0D8; /* Crema oscuro (sombra lateral) */
+    background-image: var(--paper-noise);
+}
+.paper-flap-right {
+    background-color: #E6E0D8; /* Crema oscuro (sombra lateral) */
+    background-image: var(--paper-noise);
+}
+.paper-body {
+    background-color: #DCD5CC; /* Base trasera oscura */
+    background-image: var(--paper-noise);
+}
+
+/* 3D Flap Animations */
+.flap-container {
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+.flap-front, .flap-back {
+    backface-visibility: hidden;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    -webkit-backface-visibility: hidden;
+}
+.flap-front {
+    transform: translateZ(1px);
+}
+.flap-back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+.top-flap-wrapper {
+    transform-origin: top;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.envelope-opening .top-flap-wrapper {
+    transform: rotateX(180deg);
+}
+.envelope-opening #top-flap-container {
+    z-index: 5 !important;
+}
+.envelope-opening .wax-seal-wrapper {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Sello Postal Realista */
+.postage-stamp {
+    background: #1c3829;
+    padding: 6px;
+    position: relative;
+    /* Borde dentado invertido */
+    -webkit-mask-image: radial-gradient(circle at 3px 3px, transparent 2px, black 2.5px);
+    -webkit-mask-size: 6px 6px;
+    -webkit-mask-position: -3px -3px;
+    mask-image: radial-gradient(circle at 3px 3px, transparent 2px, black 2.5px);
+    mask-size: 6px 6px;
+    mask-position: -3px -3px;
+    box-shadow: inset 0 0 0 2px #a88d4d;
+}
+.postage-stamp::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed #a88d4d;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Ocultar la barra de desplazamiento pero permitir scroll */
+.custom-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.custom-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+    width: 0px;
+}
+
+/* Animaciones de apertura */
+.flap-open {
+    transform: rotateX(180deg);
+    z-index: 5 !important;
+}
+
+.letter-out {
+    transform: translateY(-60%) !important;
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.fade-out {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.scene2-visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: scale(1) !important;
+}
+
+/* Animación sutil de la firma */
+.signature-animation {
+    display: inline-block;
+    position: relative;
+}
+.signature-animation::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #1f1a16;
+    opacity: 0.6;
+    transition: width 1.5s ease-out;
+}
+.scene2-visible .signature-animation::after {
+    width: 100%;
+    transition-delay: 1.5s;
+}
+
+/* Animación de cambio de página */
+.page-turned {
+    transform: translateX(-120%) rotate(-10deg) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Partículas animadas en el fondo */
+@keyframes float {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    50% { opacity: 0.4; transform: translateY(-50px) translateX(10px) scale(1.2); }
+    100% { transform: translateY(-100px) translateX(20px) scale(1); opacity: 0; }
+}
+.particle {
+    position: absolute;
+    background: #d6c3a1;
+    border-radius: 50%;
+    filter: blur(1.5px);
+    animation: float 10s infinite linear;
+}
+
+.particle-red {
+    background: #ff3366;
+    box-shadow: 0 0 5px #ff3366, 0 0 10px #ff3366;
+    opacity: 0.8;
+}
+
+.particle-blue {
+    background: #00bcd4;
+    box-shadow: 0 0 5px #00bcd4, 0 0 10px #00bcd4;
+    opacity: 0.8;
+}
+
+/* Animaciones HUD */
+@keyframes hud-spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes hud-spin-reverse {
+    0% { transform: translate(-50%, -50%) rotate(360deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.hud-ring {
+    animation: hud-spin 20s infinite linear;
+}
+.hud-ring-reverse {
+    animation: hud-spin-reverse 15s infinite linear;
+}
